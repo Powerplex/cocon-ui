@@ -1,0 +1,24 @@
+@theme inline {
+  --animate-fade-in: fade-in var(--cocon-animation-duration)
+    var(--cocon-animation-ease);
+  --animate-fade-out: fade-out var(--cocon-animation-duration)
+    var(--cocon-animation-ease);
+
+  @keyframes fade-in {
+    0% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-out {
+    0% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.build.json",
+  "include": [".", "../../global.d.ts", "./global.d.ts"],
+  "exclude": ["dist", "build", "node_modules"],
+  "compilerOptions": {
+    "composite": false,
+    "incremental": false,
+    "jsx": "react-jsx",
+    "paths": {
+      "@cocon-ui/components": ["./src"],
+      "@cocon-ui/components/*": ["./src/*"],
+      "@cocon-ui/hooks/*": ["../hooks/dist/*/index"],
+      "@cocon-ui/icons": ["../icons/dist/src/index"],
+      "@cocon-ui/icons/*": ["../icons/dist/src/icons/*"],
+      "@cocon-ui/internal-utils": ["../utils/internal-utils/dist/src/index"],
+      "@cocon-ui/internal-utils/*": ["../utils/internal-utils/dist/src/*"]
+    }
+  }
+}

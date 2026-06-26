@@ -1,0 +1,70 @@
+@import "./slide.css";
+@import "./fade.css";
+@import "./scale.css";
+@import "./rotate.css";
+@import "./shake.css";
+@import "./ping.css";
+@import "./standalone.css";
+
+@theme inline {
+  --ease-linear: cubic-bezier(0, 0, 1, 1);
+
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-standard-back: cubic-bezier(0.54, -0.52, 0.29, 1.54);
+
+  --ease-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ease-accelerate-back: cubic-bezier(0.35, -0.47, 0.8, 0.15);
+
+  --ease-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ease-decelerate-back: cubic-bezier(0.45, 1.45, 0.8, 1);
+
+  --cocon-animation-duration: 250ms;
+  --cocon-animation-ease: var(--ease-standard);
+  --cocon-animation-delay: 0ms;
+  --cocon-animation-fill-mode: none;
+  --cocon-animation-iteration-count: 1;
+  --cocon-animation-direction: normal;
+  --cocon-animation-play-state: running;
+}
+
+@utility animation-duration-* {
+  --cocon-animation-duration: calc(--value(integer, [integer]) * 1ms);
+  animation-duration: var(--cocon-animation-duration);
+}
+
+@utility animation-ease-* {
+  /* PRETTIER IGNORE: otherwise it adds a space between the value and the unit */
+  /* prettier-ignore */
+  --cocon-animation-ease: --value(--ease-*);
+  animation-timing-function: var(--cocon-animation-ease);
+}
+
+@utility animation-delay-* {
+  --cocon-animation-delay: calc(--value(integer, [integer]) * 1ms);
+  animation-delay: var(--cocon-animation-delay);
+}
+
+@utility animation-iteration-* {
+  --cocon-animation-iteration-count: --value(integer, "infinite");
+  animation-iteration-count: var(--cocon-animation-iteration-count);
+}
+
+@utility animation-direction-* {
+  --cocon-animation-direction: --value(
+    "normal",
+    "reverse",
+    "alternate",
+    "alternate-reverse"
+  );
+  animation-direction: var(--cocon-animation-direction);
+}
+
+@utility animation-fill-mode-* {
+  --cocon-animation-fill-mode: --value("none", "forwards", "backwards", "both");
+  animation-fill-mode: var(--cocon-animation-fill-mode);
+}
+
+@utility animation-play-state-* {
+  --cocon-animation-play-state: --value("paused", "running");
+  animation-play-state: var(--cocon-animation-play-state);
+}

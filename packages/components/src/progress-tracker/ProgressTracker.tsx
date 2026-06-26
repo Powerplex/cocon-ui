@@ -1,0 +1,88 @@
+import { cx } from "class-variance-authority";
+import {
+  type ComponentPropsWithRef,
+  type PropsWithChildren,
+  useState,
+} from "react";
+
+import { progressList } from "./ProgressTracker.styles";
+import {
+  ProgressTrackerContext,
+  type ProgressTrackerContextInterface,
+} from "./ProgressTrackerContext";
+import type { StepIndicatorVariantProps } from "./ProgressTrackerStepIndicator.styles";
+
+export interface ProgressTrackerProps
+  extends
+    ComponentPropsWithRef<"div">,
+    Pick<StepIndicatorVariantProps, "size" | "intent"> {
+  /**
+   * The orientation of the progress tracker
+   * @default 'horizontal"
+   */
+  orientation?: "horizontal" | "vertical";
+  /**
+   * The index of the current step.
+   * @default 0
+   */
+  stepIndex?: number;
+  /**
+   * Event handler called when clicking on a step.
+   */
+  onStepClick?: (stepIndex: number) => void;
+  /**
+   * Sets the component as interactive or not.
+   * @default false
+   */
+  readOnly?: boolean;
+}
+
+export const ProgressTracker = ({
+  stepIndex = 0,
+  onStepClick,
+  readOnly = false,
+  intent = "support",
+  size = "lg",
+  orientation = "horizontal",
+  children,
+  className,
+  ref,
+  ...rest
+}: PropsWithChildren<ProgressTrackerProps>) => {
+  const [steps, setSteps] = useState<ProgressTrackerContextInterface["steps"]>(
+    new Map(),
+  );
+
+  const Component = readOnly ? "div" : "nav";
+
+  return (
+    <ProgressTrackerContext
+      value={{
+        stepIndex,
+        onStepClick,
+        steps,
+        setSteps,
+        size,
+        intent,
+        readOnly,
+      }}
+    >
+      <Component
+        ref={ref}
+        data-cocon-component="progress-tracker"
+        className={cx("inline-flex", className)}
+        {...rest}
+      >
+        <ol
+          data-orientation={orientation}
+          className={progressList}
+          style={{ counterReset: "step" }}
+        >
+          {children}
+        </ol>
+      </Component>
+    </ProgressTrackerContext>
+  );
+};
+
+ProgressTracker.displayName = "ProgressTracker";

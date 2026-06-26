@@ -1,0 +1,58 @@
+<script>
+  window.global = window;
+</script>
+
+<style>
+  /* LBC Denim INK font - Loaded for Storybook only */
+  @font-face {
+    font-family: "LBC Denim INK";
+    src:
+      url("/fonts/lbc-denim-ink/LBCDenimINK-Regular.woff2") format("woff2"),
+      url("/fonts/lbc-denim-ink/LBCDenimINK-Regular.ttf") format("truetype");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "LBC Denim INK";
+    src:
+      url("/fonts/lbc-denim-ink/LBCDenimINK-Medium.woff2") format("woff2"),
+      url("/fonts/lbc-denim-ink/LBCDenimINK-Medium.ttf") format("truetype");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "LBC Denim INK";
+    src:
+      url("/fonts/lbc-denim-ink/LBCDenimINK-SemiBold.woff2") format("woff2"),
+      url("/fonts/lbc-denim-ink/LBCDenimINK-SemiBold.ttf") format("truetype");
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  @font-face {
+    font-family: "LBC Denim INK";
+    src:
+      url("/fonts/lbc-denim-ink/LBCDenimINK-Bold.woff2") format("woff2"),
+      url("/fonts/lbc-denim-ink/LBCDenimINK-Bold.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+
+  /* Enabled dark mode preview in story views */
+  html {
+    font-family: var(--font-sans) !important;
+    background-color: var(--color-background) !important;
+    color: var(--color-on-background) !important;
+  }
+
+  #cocon-doc-container
+    a:not(.sb-anchor, .sb-unstyled, .sb-unstyled a, .sbdocs-a) {
+    margin-left: -24px !important;
+  }
+</style>

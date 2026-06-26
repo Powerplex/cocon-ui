@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+
+<Meta title="utils/CLI" />
+
+# CLI utils
+
+This package provides some CLI commands to improve the development experience when building the Cocon UI design system. Right now there are some different commands available:
+
+- A command for generating new components: `$ cocon generate`.
+
+## Contents
+
+- [Installation](#installation)
+- [Generating a new package](#generating-a-new-package)
+
+## Installation
+
+CLI utils can be used by installing the package `/cli-utils` in your project:
+
+```bash
+$ npm install --save-dev /cli-utils
+```
+
+or just by running the following command:
+
+```bash
+$ npx cocon COMMAND_NAME
+```
+
+## Generating a new package
+
+In order to generate a new package, the following command has to be executed:
+
+```bash
+$ cocon generate
+```
+
+Then, a command prompt will guide you through the process by asking you for:
+
+- the package name (required),
+- the template used (required, only `Component` template available right now)
+- and the package description (optional).

@@ -1,0 +1,164 @@
+name: release
+on:
+  push:
+    branches:
+      - main
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.COCON_SA_TOKEN }}
+          fetch-depth: 0
+      - name: Validate version (no prerelease on main)
+        run: |
+          # Check package.json files
+          if find packages -name "package.json" -type f -exec grep -lE '"(alpha|beta|rc)\.[0-9]+"' {} \; | grep -q .; then
+            echo "❌ ERROR: One or more package.json files contain a prerelease version on main branch!"
+            echo "   Prerelease versions should never be on main."
+            exit 1
+          fi
+          # Check for prerelease tags that are newer than the latest stable tag
+          LATEST_STABLE_TAG=$(git tag -l "v*" | grep -vE "-(alpha|beta|rc)" | sort -V | tail -1)
+          LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || echo "")
+          if [ -n "$LATEST_TAG" ] && [ -n "$LATEST_STABLE_TAG" ]; then
+            if git tag -l "v*" | grep -E "-(alpha|beta|rc)" | sort -V | tail -1 | grep -q .; then
+              LATEST_PRERELEASE_TAG=$(git tag -l "v*" | grep -E "-(alpha|beta|rc)" | sort -V | tail -1)
+              if [ "$(git tag -l "$LATEST_PRERELEASE_TAG" --sort=-version:refname | head -1)" = "$LATEST_TAG" ]; then
+                echo "⚠️  WARNING: Latest tag is a prerelease ($LATEST_TAG), but latest stable is $LATEST_STABLE_TAG"
+                echo "   This may cause Nx Release to use the wrong version. Consider deleting prerelease tags on main."
+              fi
+            fi
+          fi
+          echo "✅ Version validation passed"
+      - name: Check if last commit is a release commit
+        id: check-release
+        run: |
+          if git log -1 --pretty=%B | grep -q "chore: release packages"; then
+            echo "skip=true" >> $GITHUB_OUTPUT
+          else
+            echo "skip=false" >> $GITHUB_OUTPUT
+          fi
+      - name: Fetch tags from remote
+        if: steps.check-release.outputs.skip == 'false'
+        run: |
+          # Fetch all tags from remote to ensure we have the latest state
+          git fetch origin --tags --force
+          echo "📋 Latest tags on remote:"
+          git tag -l --sort=-version:refname | head -5
+      - name: Identity
+        if: steps.check-release.outputs.skip == 'false'
+        run: |
+          git config --global user.name 'github-actions[bot]'
+          git config --global user.email 'github-actions[bot]@users.noreply.github.com'
+          git remote set-url origin https://x-access-token:${{ secrets.COCON_SA_TOKEN }}@github.com/$GITHUB_REPOSITORY
+          # Ensure we're on the main branch and it's tracking origin/main
+          git checkout main
+          git branch --set-upstream-to=origin/main main
+          # Configure git to use the token for push operations
+          git config --global credential.helper store
+          echo "https://x-access-token:${{ secrets.COCON_SA_TOKEN }}@github.com" > ~/.git-credentials
+          # Verify remote is correctly configured
+          git remote -v
+      - name: Install
+        if: steps.check-release.outputs.skip == 'false'
+        uses: ./.github/composite-actions/install
+      - name: Setup npm
+        if: steps.check-release.outputs.skip == 'false'
+        run: echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" >> ~/.npmrc
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish
+        if: steps.check-release.outputs.skip == 'false'
+        env:
+          # Ensure Nx Release can push by setting git config
+          GIT_TERMINAL_PROMPT: 0
+        run: |
+          # Reconfigure remote just before release to ensure token is fresh
+          git remote set-url origin https://x-access-token:${{ secrets.COCON_SA_TOKEN }}@github.com/$GITHUB_REPOSITORY
+          # Verify git remote before running release
+          echo "🔍 Verifying git configuration..."
+          git remote -v
+          git config --get remote.origin.url
+
+          # Find the latest stable tag (excluding prerelease tags)
+          LATEST_STABLE_TAG=$(git tag -l "v*" | grep -vE "-(alpha|beta|rc)" | sort -V | tail -1)
+          echo "📌 Latest stable tag: $LATEST_STABLE_TAG"
+
+          # Temporarily remove prerelease tags locally to prevent Nx from using them as reference
+          # This doesn't affect the tags on remote, so beta versions remain published on npm
+          PRERELEASE_TAGS=$(git tag -l "v*" | grep -E "-(alpha|beta|rc)" || echo "")
+          if [ -n "$PRERELEASE_TAGS" ]; then
+            echo "🧹 Temporarily removing prerelease tags locally (they remain on remote)..."
+            echo "$PRERELEASE_TAGS" | while read tag; do
+              git tag -d "$tag" 2>/dev/null || true
+            done
+            echo "✅ Prerelease tags removed locally"
+          else
+            echo "ℹ️  No prerelease tags found"
+          fi
+
+          # Run release
+          npm run release
+
+          # Restore prerelease tags locally (they still exist on remote)
+          if [ -n "$PRERELEASE_TAGS" ]; then
+            echo "🔄 Restoring prerelease tags locally..."
+            git fetch origin --tags --force 2>/dev/null || true
+            echo "✅ Prerelease tags restored"
+          fi
+          # Verify if commits were created
+          echo "📋 Recent commits:"
+          git log --oneline -5
+          echo "📋 Recent tags:"
+          git tag -l --sort=-version:refname | head -5
+          # Check if there are unpushed commits/tags and push them
+          echo "🔍 Checking for unpushed commits and tags..."
+          # Fetch latest from origin to compare
+          git fetch origin main --tags 2>/dev/null || true
+          UNPUSHED_COMMITS=$(git log origin/main..HEAD --oneline 2>/dev/null || echo "")
+          # Check for unpushed tags - optimized: fetch remote tags once
+          REMOTE_TAGS=$(git ls-remote --tags origin 2>/dev/null | sed 's/.*refs\/tags\///' | sed 's/\^{}$//' | sort -u || echo "")
+          LOCAL_TAGS=$(git tag -l | sort)
+          UNPUSHED_TAGS=$(comm -23 <(echo "$LOCAL_TAGS") <(echo "$REMOTE_TAGS") 2>/dev/null || echo "")
+          if [ -n "$UNPUSHED_COMMITS" ] || [ -n "$UNPUSHED_TAGS" ]; then
+            echo "📤 Found unpushed items:"
+            if [ -n "$UNPUSHED_COMMITS" ]; then
+              echo "  Commits:"
+              echo "$UNPUSHED_COMMITS" | sed 's/^/    /'
+            fi
+            if [ -n "$UNPUSHED_TAGS" ]; then
+              echo "  Tags:"
+              echo "$UNPUSHED_TAGS" | sed 's/^/    /'
+            fi
+            echo "📤 Pushing commits and tags now..."
+            git push origin main --follow-tags
+            echo "✅ Successfully pushed commits and tags"
+          else
+            echo "ℹ️  All commits and tags are already pushed"
+          fi
+  deploy:
+    needs: [release]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install
+        uses: ./.github/composite-actions/install
+      - name: Publish to Chromatic
+        uses: chromaui/action@latest
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          exitZeroOnChanges: true
+          exitOnceUploaded: true

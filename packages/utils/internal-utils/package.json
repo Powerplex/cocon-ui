@@ -1,0 +1,37 @@
+{
+  "name": "@cocon-ui/internal-utils",
+  "version": "0.0.1",
+  "description": "package for sharing reusable code and resources across the codebase",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "@cocon-ui",
+    "util",
+    "utility"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "vite build"
+  },
+  "peerDependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Powerplex/cocon-ui.git",
+    "directory": "packages/utils/internal-utils"
+  },
+  "config": {
+    "title": "cli",
+    "category": "internal-utils"
+  },
+  "bugs": {
+    "url": "https://github.com/Powerplex/cocon-ui/issues?q=is%3Aopen+label%3Autility+label%3Ainternal-utils"
+  },
+  "homepage": "https://DOMAIN_TO_UPDATE",
+  "license": "MIT"
+}

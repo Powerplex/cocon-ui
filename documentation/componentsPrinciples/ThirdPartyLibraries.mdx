@@ -1,0 +1,31 @@
+import { Meta } from '@storybook/addon-docs/blocks'
+import { Callout } from '@docs/helpers/Callout'
+
+<Meta
+  title="Components Principles/Third-party libraries"
+  summary="Reference guide listing Cocon UI components and their underlying third-party library dependencies, including migration plans to Base UI."
+/>
+
+# Third-party libraries
+
+Most Cocon UI components are fully custom, but some of them are using third-party libraries.
+
+This section lists the components that are using third-party libraries, and the libraries they are using.
+
+The mid-term goal is to migrate all component to `Base UI` if possible, as its core set of components is a good base for Cocon UI components, more exhaustive than Radix while keeping a similar approach.
+
+## Stable
+
+| Section                      | Components                                                                                                                                                                                                                                                         |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Homemade components**      | `Badge`, `Breadcrumb`, `Button`, `Carousel`, `Chip`, `FormField`, `Icon`, `IconButton`, `Input`, `Kbd`, `LinkBox`, `ProgressTracker`, `Rating`, `RatingDisplay`, `ScrollingList`, `Select`, `Skeleton`, `Spinner`, `Tag`, `TextLink`, `Textarea`, `VisuallyHidden` |
+| **Using Base UI**            | `Accordion`, `AlertDialog`, `Dialog`, `Divider`,`Drawer` (indirectly using Dialog), `CircularMeter`, `Menu`, `Meter`, `Collapsible`, `Portal`, `Progress`, `Slider`, `Stepper`, `Switch`,`Tabs`, `Toast`                                                           |
+| **Using React aria/stately** | `Table`                                                                                                                                                                                                                                                            |
+
+## To migrate
+
+| Section                       | Components                                                                                                                                                          |
+| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **TODO**                      | `Dropdown`, `Avatar`, `Combobox`, `Checkbox`, `Popover`, `RadioGroup`, `Slot`, `Pagination`, `Label`                                                                |
+| **Base UI**                   | `AutoComplete`, `ContextMenu`, `Field`, `Fieldset`, `Form`, `Menubar`, `NavigationMenu`, `PreviewCard`, `ScrollArea`, `Toggle`, `ToggleGroup`, `Toolbar`, `Tooltip` |
+| **Base UI - incoming (2026)** | `Calendar`, `Date/Time Picker`, `Drawer`, `Tree`, `Listbox`, `Charts`, `Table`, `Window`, `Carousel`, `Color Picker`, `Window Splitter`                             |

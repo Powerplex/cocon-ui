@@ -1,0 +1,89 @@
+import { Tag } from "@cocon-ui/components/tag";
+import { StarFill } from "@cocon-ui/icons/StarFill";
+import { StarOutline } from "@cocon-ui/icons/StarOutline";
+import type { Meta, StoryFn } from "@storybook/react-vite";
+import { type ComponentProps, useState } from "react";
+
+import { Switch } from ".";
+import { FormField } from "../form-field";
+
+const meta: Meta<typeof Switch> = {
+  title: "Components/Switch",
+  component: Switch,
+  tags: ["data-entry"],
+};
+
+export default meta;
+
+export const Default: StoryFn = (_args) => <Switch>Agreed</Switch>;
+
+export const Uncontrolled: StoryFn = (_args) => (
+  <Switch defaultChecked>Agreed</Switch>
+);
+
+export const Controlled: StoryFn = () => {
+  const [checked, setChecked] = useState(true);
+
+  return (
+    <Switch checked={checked} onCheckedChange={setChecked}>
+      Agreed
+    </Switch>
+  );
+};
+
+export const Reverse: StoryFn = (_args) => <Switch reverse>Agreed</Switch>;
+
+export const Icons: StoryFn = (_args) => (
+  <Switch checkedIcon={<StarFill />} uncheckedIcon={<StarOutline />}>
+    Mode
+  </Switch>
+);
+
+export const Disabled: StoryFn = (_args) => (
+  <div className="gap-lg flex">
+    <Switch disabled>Agreed</Switch>
+
+    <Switch defaultChecked disabled>
+      Agreed
+    </Switch>
+  </div>
+);
+
+const sizes: ComponentProps<typeof Switch>["size"][] = ["sm", "md"];
+
+export const Sizes: StoryFn = (_args) => (
+  <div className="gap-lg flex">
+    {sizes.map((size) => (
+      <div key={size}>
+        <Tag className="mb-md flex">{size}</Tag>
+        <Switch name="small" size={size}>
+          Agreed
+        </Switch>
+      </div>
+    ))}
+  </div>
+);
+
+export const FieldHelperMessage: StoryFn = (_args) => (
+  <FormField name="agreement">
+    <Switch>Gifts only</Switch>
+
+    <FormField.HelperMessage>Display free items only</FormField.HelperMessage>
+  </FormField>
+);
+
+export const FieldInvalid: StoryFn = () => {
+  const [isChecked, setIsChecked] = useState(false);
+
+  return (
+    <FormField name="agreement" state={!isChecked ? "error" : undefined}>
+      <Switch checked={isChecked} onCheckedChange={setIsChecked}>
+        Third-party recommendations
+      </Switch>
+
+      <FormField.ErrorMessage>
+        You must agree with third-party recommendations
+      </FormField.ErrorMessage>
+    </FormField>
+  );
+};

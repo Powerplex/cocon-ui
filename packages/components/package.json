@@ -1,0 +1,82 @@
+{
+  "name": "@cocon-ui/components",
+  "version": "0.0.1",
+  "license": "MIT",
+  "description": "Cocon UI components",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./form-field": {
+      "types": "./dist/form-field/index.d.ts",
+      "import": "./dist/form-field/index.mjs",
+      "require": "./dist/form-field/index.js"
+    },
+    "./*": {
+      "types": "./dist/*/index.d.ts",
+      "import": "./dist/*/index.mjs",
+      "require": "./dist/*/index.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "./dist/*/index.d.ts"
+      ]
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "@cocon-ui",
+    "react",
+    "component",
+    "accessible",
+    "accessibility",
+    "wai-aria",
+    "aria",
+    "a11y"
+  ],
+  "scripts": {
+    "build": "NODE_OPTIONS='--max-old-space-size=8192' vite build"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.5.0",
+    "@cocon-ui/hooks": "0.0.1",
+    "@cocon-ui/icons": "0.0.1",
+    "@cocon-ui/internal-utils": "0.0.1",
+    "@zag-js/pagination": "1.30.0",
+    "@zag-js/react": "1.30.0",
+    "class-variance-authority": "0.7.1",
+    "downshift": "9.0.13",
+    "emulate-tab": "1.2.1",
+    "motion": "12.34.5",
+    "radix-ui": "1.4.3",
+    "react-aria-components": "1.15.1",
+    "react-snap-carousel": "0.5.1"
+  },
+  "peerDependencies": {
+    "@cocon-ui/theme-utils": "0.0.1",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "tailwindcss": "4.1.18"
+  },
+  "devDependencies": {
+    "jsdom-testing-mocks": "1.16.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Powerplex/cocon-ui.git",
+    "directory": "packages/components"
+  },
+  "bugs": {
+    "url": "https://github.com/Powerplex/cocon-ui/issues?q=is%3Aopen+label%3A%22Component%3A+button%22"
+  },
+  "homepage": "https://DOMAIN_TO_UPDATE"
+}

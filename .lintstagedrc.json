@@ -1,0 +1,18 @@
+{
+  "config/**/*.{js,jsx,ts,tsx,mjs,mts,cjs,cts}": [
+    "oxlint -c .oxlintrc.json --fix",
+    "oxfmt"
+  ],
+  "documentation/**/*.{js,jsx,ts,tsx,mjs,mts,cjs,cts}": [
+    "oxlint -c .oxlintrc.json --fix",
+    "oxfmt"
+  ],
+  "packages/**/*.{js,jsx,ts,tsx,mjs,mts,cjs,cts}": [
+    "oxlint -c .oxlintrc.json --fix",
+    "oxfmt"
+  ],
+  "src/**/*.{js,jsx,ts,tsx,mjs,mts,cjs,cts}": [
+    "oxlint -c .oxlintrc.json --fix",
+    "oxfmt"
+  ]
+}

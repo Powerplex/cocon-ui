@@ -1,0 +1,43 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks'
+
+<Meta title="Hooks/useMergeRefs" />
+
+# useMergeRefs
+
+> The `useMergeRefs` hook has the purpose of merging and sync the passed references into a single one. It could be useful when implementing a component that receives a forwarded ref and that use internal refs, making it easier to pass a single ref to the DOM target.
+
+## Install
+
+```
+npm install /hooks
+```
+
+## Import
+
+```
+import { useMergeRefs } from "@cocon-ui/hooks/use-merge-refs"
+```
+
+## Usage
+
+```jsx
+import * as React from 'react'
+import { useMergeRefs } from '/hooks/use-merge-refs'
+
+const Demo = ({ ref: forwardedRef, ...props }) => {
+  const innerRef = useRef()
+  const inputRef = useMergeRefs(innerRef, forwardedRef)
+
+  const handleFocus = () => {
+    // selects the input value text when its wrapper gets focused
+    inputRef?.current?.select()
+  }
+
+  return (
+    <div onFocus={handleFocus}>
+      <input {...props} ref={inputRef} />
+      <Icon ><Close/></Icon>
+    </>
+  )
+}
+```

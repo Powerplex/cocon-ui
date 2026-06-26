@@ -1,0 +1,52 @@
+{
+  "name": "@cocon-ui/hooks",
+  "version": "0.0.1",
+  "description": "Common hooks for Cocon UI",
+  "exports": {
+    "./*": {
+      "types": "./dist/*/index.d.ts",
+      "import": "./dist/*/index.mjs",
+      "require": "./dist/*/index.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "*": [
+        "./dist/*/index.d.ts"
+      ]
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "@cocon-ui",
+    "react",
+    "hook"
+  ],
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@types/lodash.isequal": "4.5.8",
+    "lodash.isequal": "4.5.0"
+  },
+  "peerDependencies": {
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Powerplex/cocon-ui.git",
+    "directory": "packages/hooks"
+  },
+  "config": {
+    "title": "use-merge-refs",
+    "category": "hooks"
+  },
+  "bugs": {
+    "url": "https://github.com/Powerplex/cocon-ui/issues?q=is%3Aopen+label%3Ahooks"
+  },
+  "homepage": "https://DOMAIN_TO_UPDATE",
+  "license": "MIT"
+}

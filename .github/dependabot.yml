@@ -1,0 +1,58 @@
+version: 2
+updates:
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    commit-message:
+      prefix: 'build(npm)'
+    groups:
+      zag-js:
+        patterns:
+          - '@zag-js/*'
+      react-aria:
+        patterns:
+          - '@react-aria/*'
+          - '@react-stately/*'
+      testing:
+        patterns:
+          - '@testing-library/*'
+          - '@testing-library'
+          - 'vitest'
+          - '@vitest/*'
+          - '@vitest'
+          - '@playwright/*'
+          - '@playwright'
+      storybook:
+        patterns:
+          - '@storybook/*'
+          - '*storybook*'
+      vite:
+        patterns:
+          - 'vite'
+          - '@vitejs/*'
+          - '*vite*'
+      dependencies:
+        patterns:
+          - '*'
+        exclude-patterns:
+          - '@zag-js/*'
+          - '@react-aria/*'
+          - '@react-stately/*'
+          - '@testing-library/*'
+          - '@testing-library'
+          - 'vitest'
+          - '@vitest/*'
+          - '@vitest'
+          - '@playwright/*'
+          - '@playwright'
+          - '@storybook/*'
+          - '*storybook*'
+          - 'vite'
+          - '@vitejs/*'
+          - '*vite*'
+        update-types: ['minor', 'patch']
+      major:
+        patterns:
+          - '*'
+        update-types: ['major']

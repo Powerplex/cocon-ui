@@ -1,0 +1,43 @@
+import { describe, expect, it } from 'vitest'
+
+import { getStarValue, splitAt } from './utils'
+
+describe('getStarValue', () => {
+  it.each([
+    { value: 0, index: 0, expected: 0 },
+
+    // Stars with indices less than the value should be filled
+    { value: 3, index: 0, expected: 1 },
+    { value: 3, index: 1, expected: 1 },
+    { value: 3, index: 2, expected: 1 },
+
+    // Stars with indices greater than or equal to the value should be empty
+    { value: 3, index: 3, expected: 0 },
+    { value: 3, index: 4, expected: 0 },
+
+    // Values are represented with integer stars only
+    { value: 1, index: 0, expected: 1 },
+
+    // Edge cases: When value is undefined
+    { value: undefined, index: 4, expected: 0 },
+
+    // Edge cases: When value is out of range (below)
+    { value: -1, index: 0, expected: 0 },
+
+    // Edge cases: When value is out of range (above)
+    { value: 1000, index: 4, expected: 1 },
+  ])('should return the expected star value for: $value', ({ value, index, expected }) => {
+    expect(getStarValue({ value, index })).toEqual(expected)
+  })
+})
+
+describe('splitAt', () => {
+  const letters = ['a', 'b', 'c', 'd', 'e']
+
+  it('should split an array at the given index into two parts', () => {
+    expect(splitAt(letters, 2)).toStrictEqual([
+      ['a', 'b'],
+      ['c', 'd', 'e'],
+    ])
+  })
+})

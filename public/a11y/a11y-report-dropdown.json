@@ -1,0 +1,69 @@
+{
+  "/components/dropdown": {
+    "timestamp": "2026-03-28T15:50:04.297Z",
+    "url": "http://localhost:3002/a11y/dropdown",
+    "incomplete": [
+      {
+        "id": "aria-valid-attr-value",
+        "impact": "critical",
+        "tags": [
+          "cat.aria",
+          "wcag2a",
+          "wcag412",
+          "EN-301-549",
+          "EN-9.4.1.2",
+          "RGAAv4",
+          "RGAA-7.1.1"
+        ],
+        "description": "Ensure all ARIA attributes have valid values",
+        "help": "ARIA attributes must conform to valid values",
+        "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/aria-valid-attr-value?application=playwright",
+        "nodes": [
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-valid-attr-value",
+                "data": {
+                  "messageKey": "controlsWithinPopup",
+                  "needsReview": "aria-controls=\":dropdown-input-_r_1_-menu\""
+                },
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\":dropdown-input-_r_1_-menu\""
+              }
+            ],
+            "none": [],
+            "impact": "critical",
+            "html": "<button type=\"button\" class=\"flex w-full items-ce...\" aria-activedescendan...=\"\" aria-controls=\":dropdown-input-_r_1...\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-labelledby=\":dropdown-label-_r_0...\" id=\":dropdown-input-_r_1...\" role=\"combobox\" tabindex=\"0\" data-cocon-component=\"dropdown-tr ...>",
+            "target": [
+              "#\\:dropdown-input-_r_1_-toggle-button"
+            ]
+          },
+          {
+            "any": [],
+            "all": [
+              {
+                "id": "aria-valid-attr-value",
+                "data": {
+                  "messageKey": "controlsWithinPopup",
+                  "needsReview": "aria-controls=\":dropdown-input-_r_5_-menu\""
+                },
+                "relatedNodes": [],
+                "impact": "critical",
+                "message": "Unable to determine if aria-controls referenced ID exists on the page while using aria-haspopup: aria-controls=\":dropdown-input-_r_5_-menu\""
+              }
+            ],
+            "none": [],
+            "impact": "critical",
+            "html": "<button type=\"button\" class=\"flex w-full items-ce...\" aria-activedescendan...=\"\" aria-controls=\":dropdown-input-_r_5...\" aria-expanded=\"false\" aria-haspopup=\"listbox\" aria-labelledby=\":dropdown-label-_r_4...\" id=\":dropdown-input-_r_5...\" role=\"combobox\" tabindex=\"0\" data-cocon-component=\"dropdown-tr ...>",
+            "target": [
+              "#\\:dropdown-input-_r_5_-toggle-button"
+            ]
+          }
+        ]
+      }
+    ],
+    "violations": []
+  }
+}

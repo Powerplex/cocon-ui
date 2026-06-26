@@ -1,0 +1,566 @@
+/* eslint-disable max-lines */
+import { AccountFill } from "@cocon-ui/icons/AccountFill";
+import { CalendarOutline } from "@cocon-ui/icons/CalendarOutline";
+import { Check } from "@cocon-ui/icons/Check";
+import { EyeOutline } from "@cocon-ui/icons/EyeOutline";
+import { MailOutline } from "@cocon-ui/icons/MailOutline";
+import { Meta, StoryFn } from "@storybook/react-vite";
+import { ComponentProps, useRef, useState } from "react";
+
+import { Chip } from ".";
+import { Icon } from "../icon";
+import { Input as CoconInput, InputGroup } from "../input";
+import { Label } from "../label";
+import { VisuallyHidden } from "../visually-hidden";
+import { ChipClearButton } from "./ChipClearButton";
+import { ChipContent } from "./ChipContent";
+import { ChipLeadingIcon } from "./ChipLeadingIcon";
+import { ChipTrailingIcon } from "./ChipTrailingIcon";
+
+const meta: Meta<typeof Chip> = {
+  title: "Components/Chip",
+  component: Chip,
+  subcomponents: {
+    "Chip.Content": ChipContent,
+    "Chip.LeadingIcon": ChipLeadingIcon,
+    "Chip.TrailingIcon": ChipTrailingIcon,
+    "Chip.ClearButton": ChipClearButton,
+  },
+  tags: ["data-entry"],
+};
+
+type ChipProps = ComponentProps<typeof Chip>;
+
+const designs: ChipProps["design"][] = ["outlined", "dashed", "tinted"];
+
+const intents: ChipProps["intent"][] = [
+  "main",
+  "support",
+  "accent",
+  "success",
+  "alert",
+  "danger",
+  "info",
+  "neutral",
+  "surface",
+];
+
+export default meta;
+
+export const Default: StoryFn = (_args) => <Chip>default chip</Chip>;
+
+export const Kind: StoryFn = () => {
+  const [pressed, setPressed] = useState(true);
+  const ref = useRef<HTMLButtonElement>(null);
+
+  return (
+    <div className="gap-xl flex flex-row">
+      <Chip onClick={() => console.log("assist")} ref={ref}>
+        <ChipLeadingIcon>
+          <Icon label="calendar">
+            <CalendarOutline />
+          </Icon>
+        </ChipLeadingIcon>
+        <Chip.Content>Assist</Chip.Content>
+      </Chip>
+      <Chip
+        pressed={pressed}
+        onClick={(_, { pressed }) => setPressed(!pressed)}
+      >
+        {pressed && (
+          <ChipLeadingIcon>
+            <Icon label="check">
+              <Check />
+            </Icon>
+          </ChipLeadingIcon>
+        )}
+        <Chip.Content>Filter</Chip.Content>
+      </Chip>
+      <Chip>
+        <Chip.Content>Input</Chip.Content>
+        <Chip.ClearButton label="clear" />
+      </Chip>
+      <Chip onClick={() => console.log("suggestion")}>Suggestion</Chip>
+    </div>
+  );
+};
+
+const singleSet = Object.entries({
+  "🥝": ["fruit"],
+  "🍎": ["fruit"],
+  "🍇": ["fruit"],
+  "🍌": ["fruit"],
+  "🍆": ["vegetable"],
+  "🧅": ["vegetable"],
+  "🥔": ["vegetable"],
+  "🌶": ["vegetable"],
+  "🥕": ["vegetable"],
+});
+
+export const SingleSelectionFilter: StoryFn = () => {
+  const [activeFilter, setActive] = useState<undefined | string>("fruit");
+
+  return (
+    <div className="gap-md flex flex-col">
+      <div className="gap-md flex flex-row items-start">
+        {["fruit", "vegetable"].map((filter) => {
+          const isActive = activeFilter === filter;
+
+          return (
+            <Chip
+              key={filter}
+              value={filter}
+              pressed={isActive}
+              onClick={(_event, { pressed, value }) => {
+                setActive(pressed ? undefined : (value as string));
+              }}
+            >
+              {isActive && (
+                <Chip.LeadingIcon aria-label="active">
+                  <Icon label="active">
+                    <Check />
+                  </Icon>
+                </Chip.LeadingIcon>
+              )}
+              <Chip.Content>{filter}</Chip.Content>
+            </Chip>
+          );
+        })}
+      </div>
+      <div className="gap-x-lg flex flex-row">
+        {singleSet.map(([element, types]) => {
+          const Element = [undefined, ...types].includes(activeFilter)
+            ? "span"
+            : VisuallyHidden;
+
+          return (
+            <Element key={element} className="flex">
+              <span className="text-headline-1">{element}</span>
+            </Element>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const multipleUnionSet = Object.entries({
+  "🦍": ["animal"],
+  "🦒": ["animal"],
+  "🦌": ["animal"],
+  "🐄": ["animal"],
+  "🐕": ["animal"],
+  "🐬": ["animal"],
+  "🌺": ["flower"],
+  "🌼": ["flower"],
+  "🌻": ["flower"],
+  "🪷": ["flower"],
+  "🌳": ["tree"],
+  "🌴": ["tree"],
+  "🌲": ["tree"],
+});
+
+export const UnionFilter: StoryFn = () => {
+  const [activeFilters, setActiveFilters] = useState<string[]>([
+    "animal",
+    "tree",
+  ]);
+
+  return (
+    <div className="gap-md flex flex-col">
+      <div className="gap-md flex flex-row items-start">
+        {["animal", "flower", "tree"].map((filter) => {
+          const isActive = activeFilters?.includes(filter);
+
+          return (
+            <Chip
+              key={filter}
+              value={filter}
+              pressed={isActive}
+              onClick={(_event, { pressed, value }) => {
+                setActiveFilters(
+                  pressed
+                    ? activeFilters.filter((filter) => filter !== value)
+                    : [...activeFilters, value as string],
+                );
+              }}
+            >
+              {isActive && (
+                <Chip.LeadingIcon aria-label="active">
+                  <Icon label="active">
+                    <Check />
+                  </Icon>
+                </Chip.LeadingIcon>
+              )}
+              <Chip.Content>{filter}</Chip.Content>
+            </Chip>
+          );
+        })}
+      </div>
+      <div className="gap-x-lg flex flex-row">
+        {multipleUnionSet.map(([element, types]) => {
+          const Element = types.some(
+            (type) =>
+              activeFilters.includes(type) || activeFilters.length === 0,
+          )
+            ? "span"
+            : VisuallyHidden;
+
+          return (
+            <Element key={element} className="flex">
+              <span className="text-headline-1">{element}</span>
+            </Element>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+const multipleIntersectionSet = Object.entries({
+  "🦍": ["land", "wild"],
+  "🦒": ["land", "wild"],
+  "🦌": ["land", "wild"],
+  "🐄": ["land", "domestic"],
+  "🐕": ["land", "domestic"],
+  "🐬": ["sea", "wild"],
+  "🐓": ["land", "domestic"],
+  "🐿️": ["land", "wild"],
+  "🦧": ["land", "wild"],
+  "🐳": ["sea", "wild"],
+  "🦈": ["sea", "wild"],
+  "🦭": ["sea", "land", "wild"],
+  "🦆": ["sea", "land", "air", "wild"],
+  "🐡": ["sea", "wild"],
+  "🐟": ["sea", "wild"],
+  "🐞": ["land", "air", "wild"],
+  "🐢": ["land", "sea", "wild", "domestic"],
+  "🦜": ["land", "air", "wild", "domestic"],
+});
+
+export const IntersectionFilter: StoryFn = () => {
+  const [activeFilters, setActiveFilters] = useState<string[]>([
+    "land",
+    "wild",
+  ]);
+
+  return (
+    <div className="gap-md flex flex-col">
+      <div className="gap-md flex flex-row items-start">
+        {["land", "sea", "air", "wild", "domestic"].map((filter) => {
+          const isActive = activeFilters?.includes(filter);
+
+          return (
+            <Chip
+              key={filter}
+              value={filter}
+              pressed={isActive}
+              onClick={(_event, { pressed, value }) => {
+                setActiveFilters(
+                  pressed
+                    ? activeFilters.filter((filter) => filter !== value)
+                    : [...activeFilters, value as string],
+                );
+              }}
+            >
+              {isActive && (
+                <Chip.LeadingIcon aria-label="active">
+                  <Icon label="active">
+                    <Check />
+                  </Icon>
+                </Chip.LeadingIcon>
+              )}
+              <Chip.Content>{filter}</Chip.Content>
+            </Chip>
+          );
+        })}
+      </div>
+      <div className="gap-x-lg flex flex-row">
+        {multipleIntersectionSet.map(([element, types]) => {
+          const Element = activeFilters.every((filter) =>
+            types.includes(filter),
+          )
+            ? "span"
+            : VisuallyHidden;
+
+          return (
+            <Element key={element} className="flex">
+              <span className="text-headline-1">{element}</span>
+            </Element>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+export const Input: StoryFn = () => {
+  const [value, setValue] = useState<string>("third");
+  const [tags, setTags] = useState<string[]>(["first", "second"]);
+
+  return (
+    <div className="gap-md flex flex-col">
+      <div className="flex flex-col">
+        <Label htmlFor="content">Value</Label>
+        <InputGroup>
+          <CoconInput
+            aria-label="value"
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+            onKeyPress={(event) => {
+              if (event.key === "Enter") {
+                !tags.includes(value) && setTags([...tags, value]);
+                setValue("");
+              }
+            }}
+          />
+        </InputGroup>
+      </div>
+      <span className="gap-md flex">
+        {tags.map((tag) => (
+          <Chip
+            intent="neutral"
+            key={tag}
+            design="dashed"
+            onClear={() => {
+              setTags(tags.filter((currentTag) => tag !== currentTag));
+            }}
+          >
+            <Chip.Content>{tag}</Chip.Content>
+            <Chip.ClearButton label="clear" />
+          </Chip>
+        ))}
+      </span>
+    </div>
+  );
+};
+
+export const DefaultIntent: StoryFn = (_args) => (
+  <div className="gap-md flex flex-col flex-wrap">
+    {designs.map((design) => (
+      <div key={design} className="gap-md flex flex-wrap">
+        {intents.map((intent) => (
+          <Chip
+            onClear={() => console.log("clear")}
+            design={design}
+            key={`${design}-${intent}`}
+            intent={intent}
+          >
+            <Chip.Content>{intent}</Chip.Content>
+            <Chip.ClearButton label="clear" />
+          </Chip>
+        ))}
+      </div>
+    ))}
+  </div>
+);
+
+export const ActionIntent: StoryFn = (_args) => (
+  <div className="gap-md flex flex-col flex-wrap">
+    {designs.map((design) => (
+      <div key={design} className="gap-md flex flex-wrap">
+        {intents.map((intent) => (
+          <Chip
+            design={design}
+            key={`${design}-${intent}`}
+            intent={intent}
+            onClick={() => console.log(`click ${design} ${intent}`)}
+            onClear={() => console.log("clear")}
+          >
+            <Chip.Content>{intent}</Chip.Content>
+            <Chip.ClearButton label="clear" />
+          </Chip>
+        ))}
+      </div>
+    ))}
+  </div>
+);
+
+export const SelectionIntent: StoryFn = (_args) => (
+  <div className="gap-md flex flex-col flex-wrap">
+    {designs.map((design) => (
+      <div key={design} className="gap-md flex flex-wrap">
+        {intents.map((intent) => (
+          <Chip
+            defaultPressed={true}
+            design={design}
+            key={`${design}-${intent}`}
+            intent={intent}
+            onClear={() => console.log("clear")}
+          >
+            <Chip.Content>{intent}</Chip.Content>
+            <Chip.ClearButton label="clear" />
+          </Chip>
+        ))}
+      </div>
+    ))}
+  </div>
+);
+
+export const Disabled: StoryFn = (_args) => (
+  <div>
+    <Chip
+      disabled
+      onClick={() => console.log("click chip")}
+      onClear={() => console.log("clear")}
+    >
+      <Chip.Content>Disabled chip</Chip.Content>
+      <Chip.ClearButton label="clear" />
+    </Chip>
+  </div>
+);
+
+export const AssistEvent: StoryFn = (_args) => {
+  return (
+    <div className="max-w-sz-320 gap-sm border-md from-main to-support-variant p-lg text-surface flex flex-col rounded-md bg-linear-to-br shadow-sm">
+      <div className="min-h-sz-128 flex flex-col items-start justify-between">
+        <span className="text-small font-mono uppercase">Passed Event</span>
+        <span className="flex flex-col">
+          <span className="text-headline-1">WWDC23</span>
+          <span className="text-body-1">Worldwide Developers Conference</span>
+        </span>
+      </div>
+      <hr className="bg-surface" />
+      <div className="gap-md flex flex-col">
+        <span className="text-small">June 6, 2023</span>
+        <div className="gap-md flex flex-row">
+          <Chip intent="surface" onClick={() => console.log("Add to iCal")}>
+            <Chip.LeadingIcon>
+              <Icon label="calendar">
+                <CalendarOutline />
+              </Icon>
+            </Chip.LeadingIcon>
+            <Chip.Content>Add to iCal</Chip.Content>
+          </Chip>
+          <Chip intent="surface" onClick={() => console.log("Join the meet")}>
+            <Chip.LeadingIcon>
+              <Icon label="join the meet">
+                <EyeOutline />
+              </Icon>
+            </Chip.LeadingIcon>
+            <Chip.Content>Join the meet</Chip.Content>
+          </Chip>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export const Icons: StoryFn = () => (
+  <div className="gap-lg flex flex-col">
+    <div className="gap-md flex flex-row">
+      <Chip>
+        <Chip.LeadingIcon>
+          <Icon label="calendar">
+            <CalendarOutline />
+          </Icon>
+        </Chip.LeadingIcon>
+        <Chip.Content>Leading icon</Chip.Content>
+      </Chip>
+      <Chip>
+        <Chip.Content>Trailing icon</Chip.Content>
+        <Chip.TrailingIcon>
+          <Icon label="eye">
+            <EyeOutline />
+          </Icon>
+        </Chip.TrailingIcon>
+      </Chip>
+      <Chip>
+        <Chip.LeadingIcon>
+          <Icon label="mail">
+            <MailOutline />
+          </Icon>
+        </Chip.LeadingIcon>
+        <Chip.Content>Both icons</Chip.Content>
+        <Chip.TrailingIcon>
+          <Icon label="check">
+            <Check />
+          </Icon>
+        </Chip.TrailingIcon>
+      </Chip>
+    </div>
+    <div className="gap-md flex flex-row">
+      <Chip onClear={() => console.log("clear")}>
+        <Chip.LeadingIcon>
+          <Icon label="account">
+            <AccountFill />
+          </Icon>
+        </Chip.LeadingIcon>
+        <Chip.Content>With clear button</Chip.Content>
+        <Chip.TrailingIcon>
+          <Icon label="eye">
+            <EyeOutline />
+          </Icon>
+        </Chip.TrailingIcon>
+        <Chip.ClearButton label="clear" />
+      </Chip>
+    </div>
+  </div>
+);
+
+export const Suggestion: StoryFn = () => {
+  const [isBlurred, setIsBlurred] = useState<boolean>(false);
+  const [content, setContent] = useState<string>("");
+  const blurHandler = () => setTimeout(() => setIsBlurred(false), 200);
+  const focusHandler = () => setIsBlurred(true);
+
+  const Component = isBlurred ? "div" : VisuallyHidden;
+
+  return (
+    <div className="gap-sm p-lg relative flex flex-col rounded-md">
+      <div className="min-h-sz-112 flex flex-col items-start justify-start">
+        <Label htmlFor="email">From</Label>
+        <InputGroup>
+          <InputGroup.LeadingIcon>
+            <Icon label="mail">
+              <MailOutline />
+            </Icon>
+          </InputGroup.LeadingIcon>
+          <CoconInput
+            aria-label="email"
+            onBlur={blurHandler}
+            onFocus={focusHandler}
+            onChange={(event) => setContent(event.target.value)}
+            value={content}
+          />
+          <InputGroup.ClearButton
+            aria-label="clear"
+            onClick={() => setContent("")}
+          />
+        </InputGroup>
+      </div>
+      <Component className="gap-md px-lg pb-lg absolute right-0 bottom-0 flex w-full justify-start">
+        <Chip
+          tabIndex={-1}
+          design={content === "john.doe@email.com" ? "tinted" : "dashed"}
+          onClick={() => {
+            setContent("john.doe@email.com");
+          }}
+          intent="neutral"
+        >
+          <Chip.LeadingIcon>
+            <Icon label="icon">
+              <AccountFill />
+            </Icon>
+          </Chip.LeadingIcon>
+          <Chip.Content>John Doe</Chip.Content>
+        </Chip>
+        <Chip
+          tabIndex={-1}
+          design={content === "jane.doe@email.com" ? "tinted" : "dashed"}
+          onClick={() => {
+            setContent("jane.doe@email.com");
+          }}
+          intent="neutral"
+        >
+          <Chip.LeadingIcon>
+            <Icon label="icon">
+              <AccountFill />
+            </Icon>
+          </Chip.LeadingIcon>
+          <Chip.Content>Jane Doe</Chip.Content>
+        </Chip>
+      </Component>
+    </div>
+  );
+};

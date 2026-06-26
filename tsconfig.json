@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "composite": false,
+    "emitDeclarationOnly": false,
+    "noEmit": true,
+    "module": "ESNext",
+    "types": ["node", "vitest/globals"],
+    "paths": {
+      "@docs/*": ["./documentation/*"],
+      "/components/*": ["./packages/components/src/*"],
+      "/hooks/*": ["./packages/hooks/src/*"],
+      "/internal-utils": ["./packages/utils/internal-utils/src"],
+      "/internal-utils/*": ["./packages/utils/internal-utils/src/*"],
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": [
+    "vitest.setup.ts",
+    "playwright.config.ts",
+    "global.d.ts",
+    "packages/**/*.ts",
+    "packages/**/*.tsx",
+    "e2e/**/*.ts",
+    "e2e/**/*.tsx"
+  ],
+  "exclude": ["node_modules", "**/dist"]
+}

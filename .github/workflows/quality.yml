@@ -1,0 +1,156 @@
+name: quality
+env:
+  FORCE_COLOR: 3
+on:
+  pull_request:
+    branches:
+      - main
+      - canary
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  assign-pr-owner:
+    runs-on: ubuntu-latest
+    name: PR assignment
+    steps:
+      - name: Assign PR
+        uses: toshimaru/auto-author-assign@v1.6.0
+        if: github.event_name == 'pull_request' && github.event.action == 'opened'
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+  lint:
+    runs-on: ubuntu-latest
+    name: Lint
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install
+        uses: ./.github/composite-actions/install
+
+      - name: Lint
+        run: npm run lint
+
+  typecheck:
+    runs-on: ubuntu-latest
+    name: Typecheck
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install
+        uses: ./.github/composite-actions/install
+
+      - name: Type checking
+        run: npm run typecheck
+
+  test:
+    runs-on: ubuntu-latest
+    name: Unit testing
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install
+        uses: ./.github/composite-actions/install
+
+      - name: Test
+        run: npm run test:coverage
+
+      - name: Upload coverage reports to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          fail_ci_if_error: false
+          file: ./dist/coverage/.coverage.json
+          token: ${{ secrets.CODECOV_TOKEN }}
+          name: Codecov UI
+          codecov_yml_path: ./.codecov.yml
+
+  test-e2e:
+    runs-on: ubuntu-latest
+    name: E2E testing
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get changed files
+        uses: tj-actions/changed-files@v46
+        id: e2efiles
+        with:
+          files: |
+            ./e2e/**/*.{ts,tsx}
+            ./packages/components/**/*.{ts,tsx,mdx,json}
+
+      - name: E2E testing
+        if: steps.e2efiles.outputs.all_changed_files_count > 0
+        uses: ./.github/composite-actions/e2e
+
+  test-a11y:
+    runs-on: ubuntu-latest
+    name: Accessibility testing
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Get changed files
+        uses: tj-actions/changed-files@v46
+        id: a11yfiles
+        with:
+          files: |
+            ./e2e/a11y/pages/**/*.tsx
+            ./packages/components/**/*.{ts,tsx,mdx,json}
+
+      - name: Accessibility checking
+        if: steps.a11yfiles.outputs.all_changed_files_count > 0
+        uses: ./.github/composite-actions/pw-a11y
+
+  deploy:
+    runs-on: ubuntu-latest
+    name: Deploy Storybook
+    permissions:
+      contents: read
+      pull-requests: write
+      statuses: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install
+        uses: ./.github/composite-actions/install
+
+      - name: Publish to Chromatic
+        uses: chromaui/action@latest
+        with:
+          projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+          exitZeroOnChanges: true
+
+  security:
+    name: Security
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run Lava Action
+        uses: adevinta/lava-action@v0

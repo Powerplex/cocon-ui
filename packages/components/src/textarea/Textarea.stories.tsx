@@ -1,0 +1,181 @@
+import { Meta, StoryFn } from "@storybook/react-vite";
+import { useState } from "react";
+
+import { Textarea } from ".";
+import { FormField } from "../form-field";
+import { VisuallyHidden } from "../visually-hidden";
+
+const meta: Meta<typeof Textarea> = {
+  title: "Components/Textarea",
+  component: Textarea,
+  tags: ["data-entry"],
+  parameters: {
+    design: {
+      type: "figma",
+      url: "https://www.figma.com/design/0QchRdipAVuvVoDfTjLrgQ/Component-Specs-of-Cocon?node-id=55066-31324&t=RvxIc25Ub8xTcBFf-4",
+      allowFullscreen: true,
+    },
+  },
+};
+
+export default meta;
+
+export const Default: StoryFn = (_args) => (
+  <Textarea
+    rows={2}
+    defaultValue="IPhone 12 in good condition"
+    aria-label="Description"
+  />
+);
+
+export const Uncontrolled: StoryFn = (_args) => (
+  <Textarea
+    rows={2}
+    defaultValue="IPhone 12 in good condition"
+    aria-label="Description"
+  />
+);
+
+export const Controlled: StoryFn = () => {
+  const [value, setValue] = useState("IPhone 12 in good condition");
+
+  return (
+    <Textarea
+      rows={2}
+      value={value}
+      onValueChange={setValue}
+      aria-label="Description"
+    />
+  );
+};
+
+export const Resizable: StoryFn = () => (
+  <Textarea
+    rows={2}
+    aria-label="Description"
+    placeholder="Describe what you want to sell"
+    isResizable={false}
+  />
+);
+
+export const CustomizedScrollbar: StoryFn = () => (
+  <Textarea
+    className="[scrollbar-color:blue_transparent]"
+    rows={2}
+    aria-label="Description"
+    defaultValue="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum."
+  />
+);
+
+export const Disabled: StoryFn = (_args) => (
+  <Textarea
+    rows={2}
+    defaultValue="IPhone 12 in good condition"
+    aria-label="Description"
+    disabled
+  />
+);
+
+export const FieldLabel: StoryFn = (_args) => {
+  return (
+    <FormField name="title">
+      <FormField.Label>Title</FormField.Label>
+
+      <Textarea rows={2} />
+    </FormField>
+  );
+};
+
+export const FieldHiddenLabel: StoryFn = (_args) => {
+  return (
+    <FormField name="title">
+      <FormField.Label>
+        <VisuallyHidden>Title</VisuallyHidden>
+      </FormField.Label>
+
+      <Textarea rows={2} />
+    </FormField>
+  );
+};
+
+export const FieldRequired: StoryFn = (_args) => {
+  return (
+    <div>
+      <p className="mb-xl">* Required fields</p>
+      <FormField name="title" isRequired>
+        <FormField.Label>Title</FormField.Label>
+
+        <Textarea rows={2} />
+      </FormField>
+    </div>
+  );
+};
+
+export const FieldHelperMessage: StoryFn = (_args) => {
+  return (
+    <FormField name="description">
+      <FormField.Label>Description</FormField.Label>
+
+      <Textarea rows={2} />
+
+      <FormField.HelperMessage>
+        An effective description significantly increases your chances of making
+        a sale
+      </FormField.HelperMessage>
+    </FormField>
+  );
+};
+
+export const FieldCharactersCount: StoryFn = () => {
+  const maxLength = 90;
+  const [value, setValue] = useState("");
+
+  return (
+    <FormField name="description">
+      <FormField.Label>Description</FormField.Label>
+
+      <Textarea
+        rows={2}
+        value={value}
+        onValueChange={setValue}
+        maxLength={maxLength}
+      />
+
+      <div className="gap-md flex justify-between">
+        <div className="grow">
+          <FormField.HelperMessage>
+            An effective description significantly increases your chances of
+            making a sale
+          </FormField.HelperMessage>
+
+          <FormField.ErrorMessage>
+            The description is invalid
+          </FormField.ErrorMessage>
+        </div>
+
+        <FormField.CharactersCount
+          value={value}
+          maxLength={maxLength}
+          description={`You can enter up to ${maxLength} characters`}
+          liveAnnouncement={({ remainingChars }) =>
+            `You have ${remainingChars} characters remaining`
+          }
+        />
+      </div>
+    </FormField>
+  );
+};
+
+export const FieldInvalid: StoryFn = (_args) => {
+  return (
+    <FormField name="description" state="error">
+      <FormField.Label>Description</FormField.Label>
+
+      <Textarea rows={2} />
+
+      <FormField.ErrorMessage>
+        The description is invalid
+      </FormField.ErrorMessage>
+    </FormField>
+  );
+};

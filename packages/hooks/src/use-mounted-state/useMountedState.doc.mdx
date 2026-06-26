@@ -1,0 +1,44 @@
+import { Meta, Story } from '@storybook/addon-docs/blocks'
+
+<Meta title="Hooks/useMountedState" />
+
+# useMountedState
+
+> **NOTE:** despite having `State` in its name, **_this hook does not cause the component to re-render_**.
+> This component prevents state updates on unmounted components.
+
+Lifecycle hook provides the ability to check the component's mount state.
+Returns a function that will return `true` if the component is mounted and `false` otherwise.
+
+## Install
+
+```
+npm install /hooks
+```
+
+## Import
+
+```
+import { useMountedState } from "/hooks/use-mounted-state"
+```
+
+## Usage
+
+```jsx
+import * as React from 'react'
+import { useMountedState } from "/hooks/use-mounted-state"
+
+const Demo = () => {
+  const isMounted = useMountedState()
+
+  React.useEffect(() => {
+    setTimeout(() => {
+      if (isMounted()) {
+        // ...
+      } else {
+        // ...
+      }
+    }, 1000)
+  })
+}
+```

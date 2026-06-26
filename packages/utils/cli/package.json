@@ -1,0 +1,47 @@
+{
+  "name": "@cocon-ui/cli-utils",
+  "version": "0.0.1",
+  "description": "Cocon UI CLI utils",
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "@cocon-ui",
+    "util",
+    "utility"
+  ],
+  "bin": {
+    ".": "./bin/cocon.mjs",
+    "cocon": "./bin/cocon.mjs",
+    "cocon-generate": "./bin/cocon-generate.mjs"
+  },
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Powerplex/cocon-ui.git",
+    "directory": "packages/utils/cli"
+  },
+  "config": {
+    "title": "cli",
+    "category": "utils"
+  },
+  "bugs": {
+    "url": "https://github.com/Powerplex/cocon-ui/issues?q=is%3Aopen+label%3Autility+label%3Acli"
+  },
+  "homepage": "https://DOMAIN_TO_UPDATE",
+  "license": "MIT",
+  "dependencies": {
+    "@clack/prompts": "0.11.0",
+    "camel-case": "5.0.0",
+    "chalk": "5.6.2",
+    "commander": "14.0.3",
+    "esbuild": "0.28.0",
+    "fs-extra": "11.3.4",
+    "pascal-case": "4.0.0"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "11.0.4",
+    "concat-stream": "^2.0.0",
+    "cross-spawn": "^7.0.6"
+  }
+}

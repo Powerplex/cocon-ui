@@ -1,0 +1,19 @@
+{
+  "extends": "../../tsconfig.build.json",
+  "include": [".", "../../global.d.ts", "./global.d.ts"],
+  "exclude": ["dist", "build", "node_modules"],
+  "compilerOptions": {
+    "composite": false,
+    "incremental": false,
+    "jsx": "react-jsx",
+    "paths": {
+      "/components": ["./src"],
+      "/components/*": ["./src/*"],
+      "/hooks/*": ["../hooks/dist/*/index"],
+      "/icons": ["../icons/dist/src/index"],
+      "/icons/*": ["../icons/dist/src/icons/*"],
+      "/internal-utils": ["../utils/internal-utils/dist/src/index"],
+      "/internal-utils/*": ["../utils/internal-utils/dist/src/*"]
+    }
+  }
+}

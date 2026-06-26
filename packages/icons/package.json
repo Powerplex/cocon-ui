@@ -1,0 +1,63 @@
+{
+  "name": "@cocon-ui/icons",
+  "version": "0.0.1",
+  "description": "cocon-ui icons",
+  "publishConfig": {
+    "access": "public"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/icons/*.d.ts",
+      "import": "./dist/icons/*.mjs",
+      "require": "./dist/icons/*.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "generate": "node ./scripts/build.mjs",
+    "build": "vite build"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "@cocon-ui",
+    "react",
+    "component",
+    "accessible",
+    "accessibility",
+    "wai-aria",
+    "aria",
+    "a11y",
+    "icons"
+  ],
+  "devDependencies": {
+    "change-case": "5.4.4",
+    "minimatch": "10.2.5",
+    "path-that-svg": "1.2.4",
+    "svgo": "3.3.3",
+    "svgson": "5.3.1"
+  },
+  "peerDependencies": {
+    "react": "^19.0",
+    "react-dom": "^19.0",
+    "tailwindcss": "^4.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Powerplex/cocon-ui.git",
+    "directory": "packages/icons"
+  },
+  "config": {
+    "title": "icons",
+    "category": "components"
+  },
+  "bugs": {
+    "url": "https://github.com/Powerplex/cocon-ui/issues?q=is%3Aopen+label%3A%22Component%3A+icons%22"
+  },
+  "homepage": "https://DOMAIN_TO_UPDATE",
+  "license": "MIT"
+}

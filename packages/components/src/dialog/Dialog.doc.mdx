@@ -1,0 +1,201 @@
+import { Meta, Canvas, ArgTypes } from '@storybook/addon-docs/blocks'
+import { A11yReport } from '@docs/helpers/A11yReport'
+import { Kbd } from '/components/kbd'
+
+import { Dialog } from '.'
+
+import * as stories from './Dialog.stories'
+
+<Meta of={stories} />
+
+# Dialog
+
+A window overlaid on either the primary window or another dialog window, rendering the content underneath inert.
+
+- Supports modal and non-modal modes.
+- Focus is automatically trapped when modal.
+- Can be controlled or uncontrolled.
+- Manages screen reader announcements with `Title` and `Description` components.
+- Esc closes the component automatically.
+
+<Canvas of={stories.Default} />
+
+## Install
+
+Install the component from your command line.
+
+```sh
+npm install /components
+```
+
+## Anatomy
+
+```tsx
+import { Dialog } from '/components/dialog'
+
+export default () => (
+  <Dialog>
+    <Dialog.Trigger />
+    <Dialog.Portal>
+      <Dialog.Overlay />
+      <Dialog.Content>
+        <Dialog.Header>
+          <Dialog.Title />
+        </Dialog.Header>
+        <Dialog.Body>
+          <Dialog.Description />
+        </Dialog.Body>
+        <Dialog.Footer>
+          <Dialog.Close />
+        </Dialog.Footer>
+        <Dialog.CloseButton>
+      </Dialog.Content>
+    </Dialog.Portal>
+  </Dialog>
+);
+```
+
+## API Reference
+
+### Dialog
+
+Contains all the parts of a dialog.
+
+<ArgTypes of={Dialog} />
+
+### _.Trigger
+
+The button that opens the dialog.
+
+<ArgTypes of={Dialog.Trigger} />
+
+### _.Portal
+
+When used, portals your overlay and content parts into the body.
+
+<ArgTypes of={Dialog.Portal} />
+
+### _.Overlay
+
+A layer that covers the inert portion of the view when the dialog is open.
+
+<ArgTypes of={Dialog.Overlay} />
+
+### _.Content
+
+Contains Header/Body/Footer to be rendered in the open dialog.
+
+<ArgTypes of={Dialog.Content} />
+
+### _.Header
+
+To use inside of Popover.Content. Sticky header inside the dialog.
+
+<ArgTypes of={Dialog.Header} />
+
+### _.Body
+
+To use inside of Popover.Content. Main content of the dialog. Becomes scrollable when content is overflowing the screen.
+
+<ArgTypes of={Dialog.Body} />
+
+### _.Footer
+
+To use inside of Popover.Content. Sticky footer inside the dialog.
+
+<ArgTypes of={Dialog.Footer} />
+
+### _.Title
+
+An accessible title that will be announced when the dialog opens.
+
+<ArgTypes of={Dialog.Title} />
+
+### _.Description
+
+An accessible description that will be announced when the dialog opens.
+
+<ArgTypes of={Dialog.Description} />
+
+### _.Close
+
+An abstract button that closes the dialog, meant for usage inside the content to attach closing behavior to, or can also be used as a button element.
+
+<ArgTypes of={Dialog.Close} />
+
+### _.CloseButton
+
+An icon button with a cross icon that closes the dialog and is located in the top right corner of the dialog.
+
+<ArgTypes of={Dialog.CloseButton} />
+
+
+## Examples
+
+### Controlled
+
+Use `open` and `onOpenChange` props to control the state of the dialog. This is specially useful to close the dialog after an async operation has completed.
+
+<Canvas of={stories.Controlled} />
+
+### Fade effect
+
+Use `withFade` to add a fade effect to indicate content overflow. It uses an alpha css mask to be compatible no matter wich background is behind your content.
+
+<Canvas of={stories.Fade} />
+
+### Inset
+
+When set to `true`, this option will remove the internal padding of the `Dialog.Body` component. This allows you to have an image or any content that occupies the full width, for example.
+
+<Canvas of={stories.Inset} />
+
+### Sizes
+
+Pick a size among `sm`, `md`, `lg` and `fullscreen`.
+
+<Canvas of={stories.Sizes} />
+
+## Advanced Examples
+
+### Form inside a dialog
+
+The `Dialog` component can be effortlessly combined with a form element.
+
+<Canvas of={stories.Form} />
+
+### Forward focus
+
+Use `initialFocus` and a `ref` to direct focus to a specific element when the dialog opens.
+
+<Canvas of={stories.ForwardFocus} />
+
+### Nested dialogs
+
+Nested dialog are supported. It works with either `Dialog`, `AlertDialog` or `Drawer` components.
+
+**We strongly advise against using nested dialogs, as it can be confusing for users and it's not a common pattern.**
+
+A common/legit use case for nested dialogs is to display a confirmation dialog (AlertDialog) inside a drawer or dialog.
+
+<Canvas of={stories.NestedDialogs} />
+
+## Accessibility
+
+<A11yReport of="dialog" />
+
+Adheres to the [Dialog WAI-ARIA design pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal).
+
+### Guidelines
+
+- **Usage of `Dialog.Title` is mandatory**. It serves as the accessible name for the dialog. If you prefer not to display the title, you can wrap it with `VisuallyHidden`.
+- **`Dialog.CloseButton` must be rendered as the last child of `Dialog.Content`**. When opening, the dialog forwards the focus to the first interactive element inside of it, it shouldn't be the close button. User can use `Shift + Tab` to easily access the close button after the dialog has been opened.
+- Be careful not to overlap content with `Dialog.CloseButton`, which has a large clickable area.
+
+### Keyboard Interactions
+
+- <Kbd>Space</Kbd> - Opens/closes the dialog.
+- <Kbd>Enter</Kbd> - Opens/closes the dialog.
+- <Kbd>Tab</Kbd> - Moves focus to the next focusable element.
+- <Kbd>Shift</Kbd> + <Kbd>Tab</Kbd> - Moves focus to the previous focusable element.
+- <Kbd>Esc</Kbd> - Closes the dialog and moves focus to `Dialog.Trigger`.
